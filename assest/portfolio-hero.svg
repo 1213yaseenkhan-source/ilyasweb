@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title description">
+  <title id="title">Full stack developer portfolio illustration</title>
+  <description id="description">A developer working with code, web technologies, and a laptop</description>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07111f"/>
+      <stop offset="1" stop-color="#10253a"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#34d399"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="shirt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#10b981"/>
+      <stop offset="1" stop-color="#047857"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#020617" flood-opacity=".55"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="600" rx="28" fill="url(#background)"/>
+  <circle cx="670" cy="85" r="170" fill="#10b981" opacity=".07"/>
+  <circle cx="120" cy="520" r="150" fill="#22d3ee" opacity=".05"/>
+
+  <g opacity=".15" stroke="#94a3b8" stroke-width="1">
+    <path d="M55 85H745M55 145H745M55 205H745M55 265H745M55 325H745M55 385H745M55 445H745M55 505H745"/>
+    <path d="M95 55V545M155 55V545M215 55V545M275 55V545M335 55V545M395 55V545M455 55V545M515 55V545M575 55V545M635 55V545M695 55V545"/>
+  </g>
+
+  <g transform="translate(72 62)" filter="url(#shadow)">
+    <rect x="0" y="0" width="656" height="382" rx="24" fill="#0b1728" stroke="#334155" stroke-width="3"/>
+    <rect x="18" y="18" width="620" height="48" rx="12" fill="#142238"/>
+    <circle cx="43" cy="42" r="7" fill="#fb7185"/>
+    <circle cx="67" cy="42" r="7" fill="#fbbf24"/>
+    <circle cx="91" cy="42" r="7" fill="#34d399"/>
+    <rect x="438" y="31" width="177" height="24" rx="12" fill="#0b1728"/>
+    <text x="526" y="48" fill="#86efac" font-family="monospace" font-size="13" text-anchor="middle">portfolio.jsx</text>
+
+    <rect x="18" y="78" width="620" height="286" rx="14" fill="#08101d"/>
+
+    <g fill="#64748b" font-family="monospace" font-size="17">
+      <text x="42" y="116">01</text>
+      <text x="42" y="151">02</text>
+      <text x="42" y="186">03</text>
+      <text x="42" y="221">04</text>
+      <text x="42" y="256">05</text>
+      <text x="42" y="291">06</text>
+      <text x="42" y="326">07</text>
+    </g>
+
+    <g font-family="monospace" font-size="18">
+      <text x="84" y="116" fill="#c084fc">&lt;Portfolio</text>
+      <text x="84" y="151" fill="#67e8f9">  developer</text>
+      <text x="228" y="151" fill="#94a3b8">=</text>
+      <text x="248" y="151" fill="#86efac">"Muhammad Ilyas"</text>
+      <text x="84" y="186" fill="#67e8f9">  role</text>
+      <text x="154" y="186" fill="#94a3b8">=</text>
+      <text x="174" y="186" fill="#86efac">"Full Stack Developer"</text>
+      <text x="84" y="221" fill="#67e8f9">  skills</text>
+      <text x="154" y="221" fill="#94a3b8">=</text>
+      <text x="174" y="221" fill="#fbbf24">{["HTML","CSS","PHP","JS"]}</text>
+      <text x="84" y="256" fill="#c084fc">/&gt;</text>
+      <rect x="84" y="280" width="154" height="38" rx="8" fill="#10b981"/>
+      <text x="161" y="305" fill="#052e2b" font-size="15" font-weight="700" text-anchor="middle">View Projects</text>
+    </g>
+  </g>
+
+  <g transform="translate(260 405)">
+    <ellipse cx="140" cy="160" rx="235" ry="24" fill="#020617" opacity=".65"/>
+    <rect x="0" y="10" width="280" height="130" rx="18" fill="#17233a" stroke="#475569" stroke-width="3"/>
+    <path d="M18 126H262L286 170H-6Z" fill="#334155" stroke="#64748b" stroke-width="3"/>
+    <rect x="118" y="140" width="44" height="7" rx="3.5" fill="#94a3b8"/>
+
+    <circle cx="140" cy="-18" r="48" fill="#d9a07b"/>
+    <path d="M92 -29C96 -80 184 -91 188 -25C163 -38 125 -42 92 -29Z" fill="#171821"/>
+    <path d="M96 15C112 8 168 8 184 15L205 90H75Z" fill="url(#shirt)"/>
+    <path d="M108 0L140 31L172 0" fill="#d9a07b"/>
+    <rect x="125" y="-10" width="30" height="14" rx="7" fill="#d9a07b"/>
+
+    <path d="M95 56C58 70 44 92 44 112" fill="none" stroke="#d9a07b" stroke-width="20" stroke-linecap="round"/>
+    <path d="M185 56C222 70 236 92 236 112" fill="none" stroke="#d9a07b" stroke-width="20" stroke-linecap="round"/>
+  </g>
+
+  <g transform="translate(48 460)">
+    <rect width="118" height="42" rx="21" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+    <circle cx="27" cy="21" r="10" fill="#10b981"/>
+    <text x="48" y="27" fill="#065f46" font-family="Inter, sans-serif" font-size="15" font-weight="700">Frontend</text>
+  </g>
+
+  <g transform="translate(634 470)">
+    <rect width="118" height="42" rx="21" fill="#ecfeff" stroke="#22d3ee" stroke-width="2"/>
+    <circle cx="27" cy="21" r="10" fill="#0891b2"/>
+    <text x="48" y="27" fill="#155e75" font-family="Inter, sans-serif" font-size="15" font-weight="700">Backend</text>
+  </g>
+</svg>

@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Ilyas | Web Designer & Full Stack Developer</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        emeraldBrand: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            300: '#6ee7b7',
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            900: '#064e3b',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 6s ease-in-out 3s infinite',
+                        'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+                        'spin-slow': 'spin 12s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-18px) rotate(4deg)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: 0.6, transform: 'scale(1)' },
+                            '50%': { opacity: 1, transform: 'scale(1.05)' },
+                        }
+                    }
+                }
+            }
+        } 
+    </script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter & Montserrat -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <!-- Three.js for 3D Background -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Vanilla Tilt for 3D Cards -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+    <style>
+        :root {
+            color-scheme: light;
+        }
+
+        :root.dark {
+            color-scheme: dark;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            transition: background-color 0.4s ease, color 0.4s ease;
+            background-color: #f8fafc !important;
+            color: #334155;
+        }
+
+        .dark body {
+            background-color: #0f172a !important;
+            color: #f8fafc;
+        }
+
+        /* Theme palette overrides */
+        :root:not(.dark) body {
+            background-color: #f8fafc !important;
+            color: #334155;
+        }
+
+        :root:not(.dark) .glass-card {
+            background: rgba(226, 232, 240, 0.82);
+            border: 1px solid #94a3b8;
+        }
+
+        :root:not(.dark) .glass-nav {
+            background: rgba(248, 250, 252, 0.92);
+            border: 1px solid #e2e8f0;
+        }
+
+        :root.dark .glass-card {
+            background: rgba(51, 65, 85, 0.82);
+            border: 1px solid rgba(148, 163, 184, 0.22);
+        }
+
+        :root.dark .glass-nav {
+            background: rgba(51, 65, 85, 0.92);
+            border: 1px solid rgba(148, 163, 184, 0.28);
+        }
+
+        h1, h2, h3, .brand-font {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Glassmorphism Styles */
+        .glass-card {
+            background: rgba(248, 250, 252, 0.65);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+
+        .dark .glass-card {
+            background: rgba(51, 65, 85, 0.72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(148, 163, 184, 0.18);
+        }
+
+        .glass-nav {
+            background: rgba(248, 250, 252, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-color: #e2e8f0;
+        }
+
+        .dark .glass-nav {
+            background: rgba(51, 65, 85, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-color: rgba(148, 163, 184, 0.22);
+        }
+
+        /* 3D Transform Utilities */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        
+        .preserve-3d {
+            transform-style: preserve-3d;
+        }
+
+        .card-3d-shadow {
+            box-shadow: 0 20px 30px -10px rgba(16, 185, 129, 0.15);
+        }
+
+        .dark .card-3d-shadow {
+            box-shadow: 0 20px 35px -10px rgba(52, 211, 153, 0.25);
+        }
+
+        /* Glowing text & borders */
+        .glow-emerald {
+            text-shadow: 0 0 15px rgba(52, 211, 153, 0.6);
+        }
+        
+        .glow-emerald-box {
+            box-shadow: 0 0 25px rgba(52, 211, 153, 0.4);
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Floating dynamic labels */
+        .floating-label-input:placeholder-shown + .floating-label {
+            transform: translateY(0) scale(1);
+            opacity: 0.6;
+        }
+        .floating-label-input:focus + .floating-label,
+        .floating-label-input:not(:placeholder-shown) + .floating-label {
+            transform: translateY(-26px) scale(0.85);
+            opacity: 1;
+            color: #34d399;
+        }
+
+        /* 3D Sphere Canvas */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-[#f8fafc] text-[#334155] dark:bg-[#0f172a] dark:text-[#f8fafc] transition-colors duration-500 relative">
+
+    <!-- 3D Background Canvas -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Header / Navbar -->
+    <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
+            <div class="glass-nav rounded-2xl px-5 py-3.5 flex items-center justify-between border border-emerald-100 dark:border-emerald-500/20 shadow-lg">
+                
+                <!-- Logo -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500 to-emerald-300 flex items-center justify-center text-white font-extrabold text-xl shadow-md group-hover:scale-105 transition-transform duration-300">
+                        MI
+                    </div>
+                    <span class="text-xl font-bold tracking-tight text-slate-900 dark:text-white group-hover:text-emerald-500 dark:group-hover:text-emerald-400 transition-colors">
+                        Muhammad<span class="text-emerald-500">.Ilyas</span>
+                    </span>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <div class="hidden md:flex items-center space-x-1 lg:space-x-2">
+                    <a href="#home" class="nav-link active px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300 hover:text-emerald-500 hover:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold">Home</a>
+                    <a href="#about" class="nav-link px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300 hover:text-emerald-500 hover:bg-emerald-500/10 text-slate-600 dark:text-slate-300">About</a>
+                    <a href="#education" class="nav-link px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300 hover:text-emerald-500 hover:bg-emerald-500/10 text-slate-600 dark:text-slate-300">Education</a>
+                    <a href="#skills" class="nav-link px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300 hover:text-emerald-500 hover:bg-emerald-500/10 text-slate-600 dark:text-slate-300">Skills</a>
+                    <a href="#services" class="nav-link px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300 hover:text-emerald-500 hover:bg-emerald-500/10 text-slate-600 dark:text-slate-300">Services</a>
+                    <a href="#projects" class="nav-link px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300 hover:text-emerald-500 hover:bg-emerald-500/10 text-slate-600 dark:text-slate-300">Projects</a>
+                    <a href="#contact" class="nav-link px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300 hover:text-emerald-500 hover:bg-emerald-500/10 text-slate-600 dark:text-slate-300">Contact</a>
+                </div>
+
+                <!-- Right Action Buttons (Theme Switcher + CTA) -->
+                <div class="flex items-center gap-3">
+                    <!-- Theme Toggle Switcher -->
+                    <button id="theme-toggle" type="button" aria-label="Toggle theme" class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-slate-800 text-emerald-600 dark:text-emerald-400 flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-300 shadow-sm border border-emerald-200 dark:border-slate-700">
+                        <i id="theme-toggle-dark-icon" class="fa-solid fa-moon text-lg hidden"></i>
+                        <i id="theme-toggle-light-icon" class="fa-solid fa-sun text-lg"></i>
+                    </button>
+
+                    <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 text-white font-medium text-sm shadow-md shadow-emerald-500/30 hover:shadow-lg hover:shadow-emerald-500/50 hover:scale-105 active:scale-95 transition-all duration-300">
+                        <span>Hire Me</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden w-10 h-10 rounded-xl bg-emerald-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center hover:bg-emerald-200 dark:hover:bg-slate-700 transition-colors">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Dropdown Menu -->
+            <div id="mobile-menu" class="hidden md:hidden mt-2 rounded-2xl glass-nav p-4 border border-emerald-100 dark:border-emerald-500/20 shadow-xl space-y-2">
+                <a href="#home" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-500/10">Home</a>
+                <a href="#about" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-emerald-500/10 hover:text-emerald-500">About</a>
+                <a href="#education" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-emerald-500/10 hover:text-emerald-500">Education</a>
+                <a href="#skills" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-emerald-500/10 hover:text-emerald-500">Skills</a>
+                <a href="#services" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-emerald-500/10 hover:text-emerald-500">Services</a>
+                <a href="#projects" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-emerald-500/10 hover:text-emerald-500">Projects</a>
+                <a href="#contact" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-emerald-500/10 hover:text-emerald-500">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="relative z-10 pt-24">
+        
+        <!-- SECTION 1: HOME / HERO SECTION -->
+        <section id="home" class="min-h-[calc(100vh-6rem)] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+            <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Hero Left Content -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <!-- Status Badge -->
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card border border-emerald-400/30 text-emerald-600 dark:text-emerald-400 text-xs sm:text-sm font-semibold tracking-wide animate-pulse">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
+                        <span>Available for Freelance & Full-time Roles</span>
+                    </div>
+
+                    <!-- Main Heading -->
+                    <div class="space-y-2">
+                        <h2 class="text-lg sm:text-xl text-slate-600 dark:text-emerald-300 font-medium">Hello, I'm</h2>
+                        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+                            Muhammad <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-emerald-500 to-cyan-600 dark:from-emerald-300 dark:via-emerald-400 dark:to-cyan-500">Ilyas</span>
+                        </h1>
+                        <h3 class="text-xl sm:text-3xl font-bold text-slate-700 dark:text-slate-200 h-10 flex items-center justify-center lg:justify-start gap-2">
+                            <span>I am a</span>
+                            
+                            <span id="typed-text" class="text-emerald-500 dark:text-emerald-400 border-r-2 border-emerald-400 pr-1 animate-pulse">Web Developer</span>
+                        </h3>
+                    </div>
+
+                    <!-- Intro Text -->
+                    <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
+                        Passionate Full Stack Developer & Web Designer crafting dynamic, highly scalable interactive digital experiences with elegant UI code, responsive architectures, and full-stack expertise.
+                    </p>
+
+                    <!-- Call To Action Buttons -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-4">
+                        <a href="#projects" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white font-semibold shadow-lg shadow-emerald-500/30 hover:shadow-emerald-500/50 hover:scale-105 active:scale-95 transition-all duration-300 flex items-center gap-2">
+                            <span>View Projects</span>
+                            <i class="fa-solid fa-arrow-trend-up"></i>
+                        </a>
+                        <a href="#contact" class="px-7 py-3.5 rounded-xl glass-card border border-emerald-400/40 text-slate-800 dark:text-white font-semibold hover:bg-emerald-500/10 hover:border-emerald-500 hover:scale-105 active:scale-95 transition-all duration-300 flex items-center gap-2">
+                            <span>Contact Me</span>
+                            <i class="fa-solid fa-paper-plane text-emerald-500"></i>
+                        </a>
+                    </div>
+
+                    <!-- Social Media Links -->
+                    <!-- <div class="pt-6 flex items-center justify-center lg:justify-start gap-4">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Connect:</span>
+                        <a href="#" aria-label="GitHub Profile" class="w-10 h-10 rounded-xl glass-card flex items-center justify-center text-slate-700 dark:text-slate-200 hover:text-emerald-500 dark:hover:text-emerald-400 hover:scale-110 border border-emerald-400/20 transition-all duration-300">
+                            <i class="fa-brands fa-github text-lg"></i>
+                        </a>
+                        <a href="#" aria-label="LinkedIn Profile" class="w-10 h-10 rounded-xl glass-card flex items-center justify-center text-slate-700 dark:text-slate-200 hover:text-emerald-500 dark:hover:text-emerald-400 hover:scale-110 border border-emerald-400/20 transition-all duration-300">
+                            <i class="fa-brands fa-linkedin-in text-lg"></i>
+                        </a>
+                        <a href="#" aria-label="Twitter Profile" class="w-10 h-10 rounded-xl glass-card flex items-center justify-center text-slate-700 dark:text-slate-200 hover:text-emerald-500 dark:hover:text-emerald-400 hover:scale-110 border border-emerald-400/20 transition-all duration-300">
+                            <i class="fa-brands fa-x-twitter text-lg"></i>
+                        </a>
+                        <a href="#" aria-label="WhatsApp Profile" class="w-10 h-10 rounded-xl glass-card flex items-center justify-center text-slate-700 dark:text-slate-200 hover:text-emerald-500 dark:hover:text-emerald-400 hover:scale-110 border border-emerald-400/20 transition-all duration-300">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                        </a>
+                    </div> -->
+                </div>
+
+                <!-- Hero Right 3D Visual Floating Element -->
+                <div class="lg:col-span-5 flex justify-center items-center relative perspective-1000">
+                    <div class="relative w-72 h-72 sm:w-96 sm:h-96 preserve-3d" data-tilt data-tilt-max="15" data-tilt-speed="400">
+                        <!-- Glowing Backlight Sphere -->
+                        <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-emerald-500 to-cyan-600 blur-3xl opacity-40 dark:opacity-60 animate-pulse-glow"></div>
+                        
+                        <!-- Main Central Glass Box -->
+                        <div class="relative w-full h-full glass-card rounded-3xl p-6 flex flex-col justify-between border-2 border-emerald-300/40 dark:border-emerald-400/30 card-3d-shadow transform transition-transform duration-500 hover:rotate-1">
+                            
+                            <!-- Header Code Decoration -->
+                            <div class="flex items-center justify-between border-b border-emerald-200/50 dark:border-slate-700/50 pb-4">
+                                <div class="flex gap-2">
+                                    <span class="w-3.5 h-3.5 rounded-full bg-red-400"></span>
+                                    <span class="w-3.5 h-3.5 rounded-full bg-amber-400"></span>
+                                    <span class="w-3.5 h-3.5 rounded-full bg-emerald-400"></span>
+                                </div>
+                                <span class="text-xs font-mono text-emerald-600 dark:text-emerald-400">dev_profile.json</span>
+                            </div>
+
+                            <!-- Portfolio Developer Visual -->
+                            <div class="relative flex-1 my-5 rounded-2xl overflow-hidden bg-slate-950 border border-emerald-400/20 group">
+                                <img src="exit/portfolio-hero.svg" alt="Muhammad Ilyas full stack developer portfolio illustration" class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105" loading="eager">
+                            </div>
+
+                            <!-- Bottom Floating Badges inside card -->
+                            <div class="grid grid-cols-3 gap-2 text-center text-xs font-semibold pt-2 border-t border-emerald-200/50 dark:border-slate-700/50">
+                                <div class="bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 py-1.5 px-2 rounded-lg">Frontend</div>
+                                <div class="bg-cyan-500/10 text-cyan-600 dark:text-cyan-300 py-1.5 px-2 rounded-lg">Backend</div>
+                                <div class="bg-cyan-500/10 text-cyan-600 dark:text-cyan-300 py-1.5 px-2 rounded-lg">UI/UX</div>
+                            </div>
+                        </div>
+
+                        <!-- Outer Floating 3D Badges -->
+                        <div class="absolute -top-4 -left-4 glass-card p-3.5 rounded-2xl shadow-xl flex items-center gap-3 animate-float border border-emerald-400/30">
+                            <i class="fa-brands fa-html5 text-2xl text-orange-500"></i>
+                            <span class="text-xs font-bold text-slate-700 dark:text-slate-200">HTML5 / CSS3</span>
+                        </div>
+
+                        <div class="absolute -bottom-6 -right-4 glass-card p-3.5 rounded-2xl shadow-xl flex items-center gap-3 animate-float-delayed border border-emerald-400/30">
+                            <i class="fa-brands fa-php text-2xl text-indigo-400"></i>
+                            <span class="text-xs font-bold text-slate-700 dark:text-slate-200">PHP Backend</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 2: ABOUT ME SECTION -->
+        <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 relative">
+            <div class="max-w-7xl mx-auto space-y-16">
+                
+                <!-- Section Title -->
+                <div class="text-center space-y-3">
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-emerald-500 dark:text-emerald-400">Discover</h2>
+                    <h3 class="text-3xl sm:text-5xl font-extrabold text-slate-900 dark:text-white">About <span class="text-emerald-500">Me</span></h3>
+                    <div class="w-16 h-1 bg-gradient-to-r from-emerald-400 to-cyan-600 mx-auto rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Left Column: Profile Card -->
+                    <div class="lg:col-span-5" data-tilt data-tilt-max="10">
+                        <div class="glass-card rounded-3xl p-8 border border-emerald-300/40 dark:border-emerald-500/20 card-3d-shadow relative overflow-hidden">
+                            <div class="absolute -right-12 -bottom-12 w-44 h-44 bg-emerald-400/10 rounded-full blur-2xl"></div>
+                            
+                            <div class="space-y-6 relative z-10">
+                                <div class="w-20 h-20 rounded-2xl bg-gradient-to-tr from-emerald-400 to-cyan-600 flex items-center justify-center text-white text-3xl font-bold shadow-lg">
+                                    <i class="fa-solid fa-user-astronaut"></i>
+                                </div>
+
+                                <h4 class="text-2xl font-bold text-slate-900 dark:text-white">Muhammad Ilyas</h4>
+                                <p class="text-emerald-500 font-semibold text-sm">Web Designer & Full Stack Developer</p>
+
+                                <div class="space-y-3 pt-4 border-t border-slate-200 dark:border-slate-800 text-sm">
+                                    <div class="flex justify-between py-1">
+                                        <span class="text-slate-500 dark:text-slate-400 font-medium">Location:</span>
+                                        <span class="text-slate-800 dark:text-slate-200 font-semibold">Karachi, Pakistan</span>
+                                    </div>
+                                    <div class="flex justify-between py-1">
+                                        <span class="text-slate-500 dark:text-slate-400 font-medium">Role:</span>
+                                        <span class="text-slate-800 dark:text-slate-200 font-semibold">Full Stack Developer</span>
+                                    </div>
+                                    <div class="flex justify-between py-1">
+                                        <span class="text-slate-500 dark:text-slate-400 font-medium">Experience:</span>
+                                        <span class="text-slate-800 dark:text-slate-200 font-semibold">3+ Years Practical</span>
+                                    </div>
+                                    <div class="flex justify-between py-1">
+                                        <span class="text-slate-500 dark:text-slate-400 font-medium">Availability:</span>
+                                        <span class="text-emerald-500 font-semibold">Ready for Work</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Bio -->
+                    <div class="lg:col-span-7 space-y-8">
+                        <div class="space-y-4">
+                            <h4 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+                                Building Modern, High-Performance Web Applications
+                            </h4>
+                            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                                I am Muhammad Ilyas, a dedicated Web Designer, Web Developer, and Full Stack Developer. I specialize in turning complex ideas into clean, fast, and responsive digital solutions. With strong expertise across frontend and backend technologies, I create elegant UI designs paired with robust server logic.
+                            </p>
+                            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Whether crafting custom interactive frontend layouts with Tailwind and JavaScript or implementing functional backend web applications using PHP and databases, I strive to write maintainable code and deliver outstanding user experiences.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 3: EDUCATION SECTION -->
+        <section id="education" class="py-20 px-4 sm:px-6 lg:px-8 relative">
+            <div class="max-w-7xl mx-auto space-y-12">
+                <div class="text-center space-y-3">
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-emerald-500 dark:text-emerald-400">My Journey</h2>
+                    <h3 class="text-3xl sm:text-5xl font-extrabold text-slate-900 dark:text-white">Education & <span class="text-emerald-500">Training</span></h3>
+                    <div class="w-16 h-1 bg-gradient-to-r from-emerald-400 to-cyan-600 mx-auto rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <article class="glass-card p-6 sm:p-7 rounded-3xl border border-emerald-300/40 dark:border-emerald-500/20 card-3d-shadow hover:-translate-y-2 transition-all duration-300">
+                        <div class="flex items-start gap-5">
+                            <div class="w-14 h-14 shrink-0 rounded-2xl bg-emerald-500/10 flex items-center justify-center text-emerald-500 text-2xl">
+                                <i class="fa-solid fa-graduation-cap"></i>
+                            </div>
+                            <div class="space-y-2">
+                                <span class="inline-flex px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 text-xs font-bold">Secondary Education</span>
+                                <h4 class="text-xl font-bold text-slate-900 dark:text-white">Matriculation</h4>
+                                <p class="text-slate-600 dark:text-slate-300 text-sm">Karachi Board</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="glass-card p-6 sm:p-7 rounded-3xl border border-emerald-300/40 dark:border-emerald-500/20 card-3d-shadow hover:-translate-y-2 transition-all duration-300">
+                        <div class="flex items-start gap-5">
+                            <div class="w-14 h-14 shrink-0 rounded-2xl bg-cyan-500/10 flex items-center justify-center text-cyan-500 text-2xl">
+                                <i class="fa-solid fa-award"></i>
+                            </div>
+                            <div class="space-y-2">
+                                <span class="inline-flex px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-600 dark:text-cyan-300 text-xs font-bold">Technical Education</span>
+                                <h4 class="text-xl font-bold text-slate-900 dark:text-white">DAE</h4>
+                                <p class="text-slate-600 dark:text-slate-300 text-sm">Sindh Technical Board</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="glass-card p-6 sm:p-7 rounded-3xl border border-emerald-300/40 dark:border-emerald-500/20 card-3d-shadow hover:-translate-y-2 transition-all duration-300">
+                        <div class="flex items-start gap-5">
+                            <div class="w-14 h-14 shrink-0 rounded-2xl bg-emerald-500/10 flex items-center justify-center text-emerald-500 text-2xl">
+                                <i class="fa-solid fa-keyboard"></i>
+                            </div>
+                            <div class="space-y-2">
+                                <span class="inline-flex px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 text-xs font-bold">6 Month Course</span>
+                                <h4 class="text-xl font-bold text-slate-900 dark:text-white">Computer Operator</h4>
+                                <p class="text-slate-600 dark:text-slate-300 text-sm">SOSTTI</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="glass-card p-6 sm:p-7 rounded-3xl border border-emerald-300/40 dark:border-emerald-500/20 card-3d-shadow hover:-translate-y-2 transition-all duration-300">
+                        <div class="flex items-start gap-5">
+                            <div class="w-14 h-14 shrink-0 rounded-2xl bg-cyan-500/10 flex items-center justify-center text-cyan-500 text-2xl">
+                                <i class="fa-solid fa-code"></i>
+                            </div>
+                            <div class="space-y-2">
+                                <span class="inline-flex px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-600 dark:text-cyan-300 text-xs font-bold">Professional Course</span>
+                                <h4 class="text-xl font-bold text-slate-900 dark:text-white">Web Development &amp; Web Design</h4>
+                                <p class="text-slate-600 dark:text-slate-300 text-sm">SOSTTI</p>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: SKILLS SECTION -->
+        <section id="skills" class="py-20 px-4 sm:px-6 lg:px-8 relative">
+            <div class="max-w-7xl mx-auto space-y-16">
+                
+                <!-- Section Header -->
+                <div class="text-center space-y-3">
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-emerald-500 dark:text-emerald-400">Expertise</h2>
+                    <h3 class="text-3xl sm:text-5xl font-extrabold text-slate-900 dark:text-white">My Technical <span class="text-emerald-500">Skills</span></h3>
+                    <div class="w-16 h-1 bg-gradient-to-r from-emerald-400 to-cyan-600 mx-auto rounded-full"></div>
+                </div>
+
+                <!-- 3D Skill Cards Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    
+                    <!-- HTML5 -->
+                    <div class="glass-card p-6 rounded-3xl border border-emerald-300/40 dark:border-emerald-500/20 hover:border-emerald-400 transition-all duration-300 hover:-translate-y-2 card-3d-shadow group" data-tilt data-tilt-max="12">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-14 h-14 rounded-2xl bg-orange-500/10 flex items-center justify-center text-orange-500 text-3xl group-hover:scale-110 transition-transform">
+                                <i class="fa-brands fa-html5"></i>
+                            </div>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-800 dark:text-white mb-2">HTML5</h4>
+                        <ul class="space-y-1 text-xs text-slate-500 dark:text-slate-400">
+                            <li>Semantic, accessible page structure</li>
+                            <li>SEO-friendly forms and content</li>
+                        </ul>
+                    </div>
+
+                    <!-- CSS3 -->
+                    <div class="glass-card p-6 rounded-3xl border border-emerald-300/40 dark:border-emerald-500/20 hover:border-emerald-400 transition-all duration-300 hover:-translate-y-2 card-3d-shadow group" data-tilt data-tilt-max="12">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-14 h-14 rounded-2xl bg-cyan-500/10 flex items-center justify-center text-cyan-500 text-3xl group-hover:scale-110 transition-transform">
+                                <i class="fa-brands fa-css3-alt"></i>
+                            </div>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-800 dark:text-white mb-2">CSS3</h4>
+                        <ul class="space-y-1 text-xs text-slate-500 dark:text-slate-400">
+                            <li>Responsive Flexbox and Grid layouts</li>
+                            <li>Animations, transitions, and effects</li>
+                        </ul>
+                    </div>
+
+                    <!-- Bootstrap -->
+                    <div class="glass-card p-6 rounded-3xl border border-emerald-300/40 dark:border-emerald-500/20 hover:border-emerald-400 transition-all duration-300 hover:-translate-y-2 card-3d-shadow group" data-tilt data-tilt-max="12">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-14 h-14 rounded-2xl bg-purple-500/10 flex items-center justify-center text-purple-500 text-3xl group-hover:scale-110 transition-transform">
+                                <i class="fa-brands fa-bootstrap"></i>
+                            </div>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-800 dark:text-white mb-2">Bootstrap</h4>
+                        <ul class="space-y-1 text-xs text-slate-500 dark:text-slate-400">
+                            <li>Reusable responsive UI components</li>
+                            <li>Mobile-first grid systems</li>
+                        </ul>
+                    </div>
+
+                    <!-- Tailwind CSS -->
+                    <div class="glass-card p-6 rounded-3xl border border-emerald-300/40 dark:border-emerald-500/20 hover:border-emerald-400 transition-all duration-300 hover:-translate-y-2 card-3d-shadow group" data-tilt data-tilt-max="12">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 flex items-center justify-center text-emerald-400 text-3xl group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-wind"></i>
+                            </div>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-800 dark:text-white mb-2">Tailwind CSS</h4>
+                        <ul class="space-y-1 text-xs text-slate-500 dark:text-slate-400">
+                            <li>Utility-first custom styling</li>
+                            <li>Theme systems and glass effects</li>
+                        </ul>
+                    </div>
+
+                    <!-- JavaScript -->
+                    <div class="glass-card p-6 rounded-3xl border border-emerald-300/40 dark:border-emerald-500/20 hover:border-emerald-400 transition-all duration-300 hover:-translate-y-2 card-3d-shadow group" data-tilt data-tilt-max="12">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-14 h-14 rounded-2xl bg-yellow-500/10 flex items-center justify-center text-yellow-400 text-3xl group-hover:scale-110 transition-transform">
+                                <i class="fa-brands fa-js"></i>
+                            </div>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-800 dark:text-white mb-2">JavaScript</h4>
+                        <ul class="space-y-1 text-xs text-slate-500 dark:text-slate-400">
+                            <li>Interactive interfaces and DOM updates</li>
+                            <li>Async code and REST API integration</li>
+                        </ul>
+                    </div>
+
+                    <!-- PHP -->
+                    <div class="glass-card p-6 rounded-3xl border border-emerald-300/40 dark:border-emerald-500/20 hover:border-emerald-400 transition-all duration-300 hover:-translate-y-2 card-3d-shadow group" data-tilt data-tilt-max="12">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-14 h-14 rounded-2xl bg-indigo-500/10 flex items-center justify-center text-indigo-400 text-3xl group-hover:scale-110 transition-transform">
+                                <i class="fa-brands fa-php"></i>
+                            </div>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-800 dark:text-white mb-2">PHP</h4>
+                        <ul class="space-y-1 text-xs text-slate-500 dark:text-slate-400">
+                            <li>Server-side logic and secure forms</li>
+                            <li>MySQL data and backend integration</li>
+                        </ul>
+                    </div>
+
+                    <!-- jQuery -->
+                    <div class="glass-card p-6 rounded-3xl border border-emerald-300/40 dark:border-emerald-500/20 hover:border-emerald-400 transition-all duration-300 hover:-translate-y-2 card-3d-shadow group" data-tilt data-tilt-max="12">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-14 h-14 rounded-2xl bg-cyan-500/10 flex items-center justify-center text-cyan-400 text-3xl group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-code-compare"></i>
+                            </div>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-800 dark:text-white mb-2">jQuery</h4>
+                        <ul class="space-y-1 text-xs text-slate-500 dark:text-slate-400">
+                            <li>AJAX requests and dynamic content</li>
+                            <li>DOM interactions and UI plugins</li>
+                        </ul>
+                    </div>
+
+                    <!-- Full Stack Architecture -->
+                    <div class="glass-card p-6 rounded-3xl border border-emerald-300/40 dark:border-emerald-500/20 hover:border-emerald-400 transition-all duration-300 hover:-translate-y-2 card-3d-shadow group" data-tilt data-tilt-max="12">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 flex items-center justify-center text-emerald-400 text-3xl group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-layer-group"></i>
+                            </div>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-800 dark:text-white mb-2">Full Stack Dev</h4>
+                        <ul class="space-y-1 text-xs text-slate-500 dark:text-slate-400">
+                            <li>End-to-end frontend and backend builds</li>
+                            <li>API design and database integration</li>
+                        </ul>
+                    </div>
+
+                    <!-- Canva -->
+                    <div class="glass-card p-6 rounded-3xl border border-emerald-300/40 dark:border-emerald-500/20 hover:border-emerald-400 transition-all duration-300 hover:-translate-y-2 card-3d-shadow group" data-tilt data-tilt-max="12">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-14 h-14 rounded-2xl bg-cyan-500/10 flex items-center justify-center text-cyan-500 text-3xl font-extrabold group-hover:scale-110 transition-transform">
+                                C
+                            </div>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-800 dark:text-white mb-2">Canva</h4>
+                        <ul class="space-y-1 text-xs text-slate-500 dark:text-slate-400">
+                            <li>Social media graphics and presentations</li>
+                            <li>Branded layouts and visual content</li>
+                        </ul>
+                    </div>
+
+                    <!-- Microsoft PowerPoint -->
+                    <div class="glass-card p-6 rounded-3xl border border-emerald-300/40 dark:border-emerald-500/20 hover:border-emerald-400 transition-all duration-300 hover:-translate-y-2 card-3d-shadow group" data-tilt data-tilt-max="12">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-14 h-14 rounded-2xl bg-orange-500/10 flex items-center justify-center text-orange-500 text-3xl group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-file-powerpoint"></i>
+                            </div>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-800 dark:text-white mb-2">MS PowerPoint</h4>
+                        <ul class="space-y-1 text-xs text-slate-500 dark:text-slate-400">
+                            <li>Clear, well-structured presentations</li>
+                            <li>Slide layouts and visual storytelling</li>
+                        </ul>
+                    </div>
+
+                    <!-- Microsoft Excel -->
+                    <div class="glass-card p-6 rounded-3xl border border-emerald-300/40 dark:border-emerald-500/20 hover:border-emerald-400 transition-all duration-300 hover:-translate-y-2 card-3d-shadow group" data-tilt data-tilt-max="12">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 flex items-center justify-center text-emerald-500 text-3xl group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-file-excel"></i>
+                            </div>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-800 dark:text-white mb-2">MS Excel</h4>
+                        <ul class="space-y-1 text-xs text-slate-500 dark:text-slate-400">
+                            <li>Spreadsheets, formulas, and data tables</li>
+                            <li>Organizing and summarizing information</li>
+                        </ul>
+                    </div>
+
+                    <!-- Microsoft Word -->
+                    <div class="glass-card p-6 rounded-3xl border border-emerald-300/40 dark:border-emerald-500/20 hover:border-emerald-400 transition-all duration-300 hover:-translate-y-2 card-3d-shadow group" data-tilt data-tilt-max="12">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-14 h-14 rounded-2xl bg-cyan-500/10 flex items-center justify-center text-cyan-500 text-3xl group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-file-word"></i>
+                            </div>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-800 dark:text-white mb-2">MS Word</h4>
+                        <ul class="space-y-1 text-xs text-slate-500 dark:text-slate-400">
+                            <li>Document formatting and page layouts</li>
+                            <li>Professional reports and documents</li>
+                        </ul>
+                    </div>
+
+                    <!-- UI/UX Design -->
+                    <div class="glass-card p-6 rounded-3xl border border-emerald-300/40 dark:border-emerald-500/20 hover:border-emerald-400 transition-all duration-300 hover:-translate-y-2 card-3d-shadow group" data-tilt data-tilt-max="12">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-14 h-14 rounded-2xl bg-purple-500/10 flex items-center justify-center text-purple-500 text-3xl group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-pen-ruler"></i>
+                            </div>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-800 dark:text-white mb-2">UI/UX Design</h4>
+                        <ul class="space-y-1 text-xs text-slate-500 dark:text-slate-400">
+                            <li>Intuitive layouts and user flows</li>
+                            <li>Consistent visual design for interfaces</li>
+                        </ul>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 4: SERVICES SECTION -->
+        <section id="services" class="py-20 px-4 sm:px-6 lg:px-8 relative">
+            <div class="max-w-7xl mx-auto space-y-12">
+                <div class="text-center space-y-3">
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-emerald-500 dark:text-emerald-400">What I Do</h2>
+                    <h3 class="text-3xl sm:text-5xl font-extrabold text-slate-900 dark:text-white">My <span class="text-emerald-500">Services</span></h3>
+                    <div class="w-16 h-1 bg-gradient-to-r from-emerald-400 to-cyan-600 mx-auto rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <article class="glass-card p-7 rounded-3xl border border-emerald-300/40 dark:border-emerald-500/20 card-3d-shadow hover:-translate-y-2 transition-all duration-300">
+                        <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 flex items-center justify-center text-emerald-500 text-2xl mb-5">
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Website Development</h4>
+                        <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">Modern, responsive websites built to present your brand clearly and work smoothly across devices.</p>
+                    </article>
+
+                    <article class="glass-card p-7 rounded-3xl border border-emerald-300/40 dark:border-emerald-500/20 card-3d-shadow hover:-translate-y-2 transition-all duration-300">
+                        <div class="w-14 h-14 rounded-2xl bg-indigo-500/10 flex items-center justify-center text-indigo-500 text-2xl mb-5">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Web Applications</h4>
+                        <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">Interactive applications with useful features, reliable backend logic, and database integration.</p>
+                    </article>
+
+                    <article class="glass-card p-7 rounded-3xl border border-emerald-300/40 dark:border-emerald-500/20 card-3d-shadow hover:-translate-y-2 transition-all duration-300">
+                        <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 flex items-center justify-center text-emerald-500 text-2xl mb-5">
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-3">UI & Responsive Design</h4>
+                        <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">Clean user interfaces and mobile-friendly layouts designed for a consistent browsing experience.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: PROJECTS SECTION WITH FILTER TABS -->
+        <section id="projects" class="py-20 px-4 sm:px-6 lg:px-8 relative">
+            <div class="max-w-7xl mx-auto space-y-12">
+                
+                <!-- Section Header -->
+                <div class="text-center space-y-3">
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-emerald-500 dark:text-emerald-400">Portfolio Showcase</h2>
+                    <h3 class="text-3xl sm:text-5xl font-extrabold text-slate-900 dark:text-white">Featured <span class="text-emerald-500">Projects</span></h3>
+                    <div class="w-16 h-1 bg-gradient-to-r from-emerald-400 to-cyan-600 mx-auto rounded-full"></div>
+                </div>
+
+                <!-- Filter Tabs Navigation -->
+                <div class="flex justify-center">
+                    <div class="glass-card p-1.5 rounded-2xl border border-emerald-400/30 flex flex-wrap items-center justify-center gap-1 sm:gap-2">
+                        <button class="project-tab active px-3 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-300 bg-emerald-500 text-white shadow-md shadow-emerald-500/30" data-filter="all">
+                            All Projects
+                        </button>
+                        <button class="project-tab px-3 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-300 text-slate-600 dark:text-slate-300 hover:text-emerald-500 dark:hover:text-emerald-400" data-filter="web-project">
+                            Web Projects
+                        </button>
+                        <button class="project-tab px-3 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-300 text-slate-600 dark:text-slate-300 hover:text-emerald-500 dark:hover:text-emerald-400" data-filter="web-application">
+                            Web Applications
+                        </button>
+                        <button class="project-tab px-3 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-300 text-slate-600 dark:text-slate-300 hover:text-emerald-500 dark:hover:text-emerald-400" data-filter="ui-ux-design">
+                            UI/UX Design
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Projects Grid -->
+                <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Ilyas Wear -->
+                    <div class="project-card web-project ui-ux-design glass-card rounded-3xl overflow-hidden border border-emerald-300/40 dark:border-emerald-500/20 card-3d-shadow transition-all duration-500 hover:-translate-y-2 group" data-tilt data-tilt-max="8">
+                        <div class="relative overflow-hidden h-52 bg-slate-800">
+                            <img src="exit/ui-ux ilyas wear.png" alt="Ilyas Wear mens fashion website preview" class="w-full h-full object-cover object-top" loading="lazy">
+                            <div class="absolute inset-0 bg-emerald-900/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-3">
+                                <button type="button" class="project-preview-trigger relative z-10 w-10 h-10 rounded-full bg-white text-slate-900 flex items-center justify-center hover:bg-emerald-400 hover:text-white transition-colors" aria-label="View larger Ilyas Wear project preview" title="View Larger">
+                                    <i class="fa-solid fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-500 dark:text-emerald-400">Web Project</span>
+                            <h4 class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-emerald-500 transition-colors">Ilyas Wear</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Modern men's wear e-commerce website with premium product collections and a responsive shopping experience.
+                            </p>
+                            <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-200 dark:border-slate-800 text-[11px] font-mono">
+                                <span class="text-emerald-500">#IlyasWear</span>
+                                <span class="text-emerald-500">#Ecommerce</span>
+                                <span class="text-emerald-500">#ResponsiveUI</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- IK Perfume -->
+                    <div class="project-card web-project glass-card rounded-3xl overflow-hidden border border-emerald-300/40 dark:border-emerald-500/20 card-3d-shadow transition-all duration-500 hover:-translate-y-2 group" data-tilt data-tilt-max="8">
+                        <div class="relative overflow-hidden h-52 bg-slate-800">
+                            <video class="w-full h-full object-cover" loop playsinline preload="metadata" controls>
+                                <source src="exit/ik_perfume.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                            <div class="absolute inset-0 bg-emerald-900/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-3">
+                                <button type="button" class="project-preview-trigger relative z-10 w-10 h-10 rounded-full bg-white text-slate-900 flex items-center justify-center hover:bg-emerald-400 hover:text-white transition-colors" aria-label="View larger project preview" title="View Larger">
+                                    <i class="fa-solid fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-500 dark:text-emerald-400">Web Project</span>
+                            <h4 class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-emerald-500 transition-colors">IK Perfume</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Video showcase of the IK Perfume website project.
+                            </p>
+                            <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-200 dark:border-slate-800 text-[11px] font-mono">
+                                <span class="text-emerald-500">#IKPerfume</span>
+                                <span class="text-emerald-500">#WebsiteShowcase</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ilyas Mobile Zone -->
+                    <div class="project-card web-project glass-card rounded-3xl overflow-hidden border border-emerald-300/40 dark:border-emerald-500/20 card-3d-shadow transition-all duration-500 hover:-translate-y-2 group" data-tilt data-tilt-max="8">
+                        <div class="relative overflow-hidden h-52 bg-slate-800">
+                            <video class="w-full h-full object-cover" loop playsinline preload="metadata" controls>
+                                <source src="exit/ILYAS MOBILE ZONE.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                            <div class="absolute inset-0 bg-emerald-900/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-3">
+                                <button type="button" class="project-preview-trigger relative z-10 w-10 h-10 rounded-full bg-white text-slate-900 flex items-center justify-center hover:bg-emerald-400 hover:text-white transition-colors" aria-label="View larger project preview" title="View Larger">
+                                    <i class="fa-solid fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-500 dark:text-emerald-400">Web Project</span>
+                            <h4 class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-emerald-500 transition-colors">Ilyas Mobile Zone</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Video showcase of the Ilyas Mobile Zone website project.
+                            </p>
+                            <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-200 dark:border-slate-800 text-[11px] font-mono">
+                                <span class="text-emerald-500">#IlyasMobileZone</span>
+                                <span class="text-emerald-500">#WebsiteShowcase</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Item 2 -->
+                    <div class="project-card web-application glass-card rounded-3xl overflow-hidden border border-emerald-300/40 dark:border-emerald-500/20 card-3d-shadow transition-all duration-500 hover:-translate-y-2 group" data-tilt data-tilt-max="8">
+                        <div class="relative overflow-hidden h-52 bg-slate-800">
+                            <video class="w-full h-full object-cover" loop playsinline preload="metadata" controls>
+                                <source src="exit/AGE-CALCULATER.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                            <div class="absolute inset-0 bg-emerald-900/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-3">
+                                <button type="button" class="project-preview-trigger relative z-10 w-10 h-10 rounded-full bg-white text-slate-900 flex items-center justify-center hover:bg-emerald-400 hover:text-white transition-colors" aria-label="View larger project preview" title="View Larger">
+                                    <i class="fa-solid fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-500 dark:text-indigo-400">Web Application</span>
+                            <h4 class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-emerald-500 transition-colors">Age Calculator</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Simple age calculator that uses a date of birth to calculate age in years, months, and days.
+                            </p>
+                            <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-200 dark:border-slate-800 text-[11px] font-mono">
+                                <span class="text-emerald-500">#HTML</span>
+                                <span class="text-emerald-500">#CSS</span>
+                                <span class="text-emerald-500">#JavaScript</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Item 3 -->
+                    <div class="project-card web-application glass-card rounded-3xl overflow-hidden border border-emerald-300/40 dark:border-emerald-500/20 card-3d-shadow transition-all duration-500 hover:-translate-y-2 group" data-tilt data-tilt-max="8">
+                        <div class="relative overflow-hidden h-52 bg-slate-800">
+                            <video class="w-full h-full object-cover" loop playsinline preload="metadata" controls>
+                                <source src="exit/calculater.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                            <div class="absolute inset-0 bg-emerald-900/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-3">
+                                <button type="button" class="project-preview-trigger relative z-10 w-10 h-10 rounded-full bg-white text-slate-900 flex items-center justify-center hover:bg-emerald-400 hover:text-white transition-colors" aria-label="View larger project preview" title="View Larger">
+                                    <i class="fa-solid fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-violet-500/10 text-violet-500 dark:text-violet-400">Web Application</span>
+                            <h4 class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-emerald-500 transition-colors">Calculator</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Responsive calculator for quick everyday arithmetic, built with JavaScript.
+                            </p>
+                            <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-200 dark:border-slate-800 text-[11px] font-mono">
+                                <span class="text-emerald-500">#HTML</span>
+                                <span class="text-emerald-500">#CSS</span>
+                                <span class="text-emerald-500">#JavaScript</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Item 5 -->
+                    <div class="project-card web-application glass-card rounded-3xl overflow-hidden border border-emerald-300/40 dark:border-emerald-500/20 card-3d-shadow transition-all duration-500 hover:-translate-y-2 group" data-tilt data-tilt-max="8">
+                        <div class="relative overflow-hidden h-52 bg-slate-800">
+                            <video class="w-full h-full object-cover" loop playsinline preload="metadata" controls>
+                                <source src="exit/todo.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                            <div class="absolute inset-0 bg-emerald-900/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-3">
+                                <button type="button" class="project-preview-trigger relative z-10 w-10 h-10 rounded-full bg-white text-slate-900 flex items-center justify-center hover:bg-emerald-400 hover:text-white transition-colors" aria-label="View larger project preview" title="View Larger">
+                                    <i class="fa-solid fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-500 dark:text-cyan-400">Web Application</span>
+                            <h4 class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-emerald-500 transition-colors">To-Do App</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Interactive task list for adding, completing, and organizing daily to-dos.
+                            </p>
+                            <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-200 dark:border-slate-800 text-[11px] font-mono">
+                                <span class="text-emerald-500">#HTML</span>
+                                <span class="text-emerald-500">#CSS</span>
+                                <span class="text-emerald-500">#JavaScript</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Item 6 -->
+                    <div class="project-card web-application glass-card rounded-3xl overflow-hidden border border-emerald-300/40 dark:border-emerald-500/20 card-3d-shadow transition-all duration-500 hover:-translate-y-2 group" data-tilt data-tilt-max="8">
+                        <div class="relative overflow-hidden h-52 bg-slate-800">
+                            <video class="w-full h-full object-cover" loop playsinline preload="metadata" controls>
+                                <source src="exit/WEATHER APP.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                            <div class="absolute inset-0 bg-emerald-900/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-3">
+                                <button type="button" class="project-preview-trigger relative z-10 w-10 h-10 rounded-full bg-white text-slate-900 flex items-center justify-center hover:bg-emerald-400 hover:text-white transition-colors" aria-label="View larger project preview" title="View Larger">
+                                    <i class="fa-solid fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-purple-500/10 text-purple-500 dark:text-purple-400">Web Application</span>
+                            <h4 class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-emerald-500 transition-colors">Weather App</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Elegant weather portal retrieving live weather updates via REST APIs with smooth dynamic icons and background gradients.
+                            </p>
+                            <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-200 dark:border-slate-800 text-[11px] font-mono">
+                                <span class="text-emerald-500">#JavaScript</span>
+                                <span class="text-emerald-500">#CSS3</span>
+                                <span class="text-emerald-500">#FetchAPI</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Item 7 -->
+                    <div class="project-card web-application glass-card rounded-3xl overflow-hidden border border-emerald-300/40 dark:border-emerald-500/20 card-3d-shadow transition-all duration-500 hover:-translate-y-2 group" data-tilt data-tilt-max="8">
+                        <div class="relative overflow-hidden h-52 bg-slate-800">
+                            <video class="w-full h-full object-cover" loop playsinline preload="metadata" controls>
+                                <source src="exit/lucy draw.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                            <div class="absolute inset-0 bg-emerald-900/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-3">
+                                <button type="button" class="project-preview-trigger relative z-10 w-10 h-10 rounded-full bg-white text-slate-900 flex items-center justify-center hover:bg-emerald-400 hover:text-white transition-colors" aria-label="View larger project preview" title="View Larger">
+                                    <i class="fa-solid fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-500 dark:text-emerald-400">Web Application</span>
+                            <h4 class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-emerald-500 transition-colors">Lucky Draw</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Interactive lucky draw application for randomly selecting winners from a list of participants.
+                            </p>
+                            <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-200 dark:border-slate-800 text-[11px] font-mono">
+                                <span class="text-emerald-500">#HTML</span>
+                                <span class="text-emerald-500">#CSS</span>
+                                <span class="text-emerald-500">#JavaScript</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Item 8 -->
+                    <div class="project-card web-application glass-card rounded-3xl overflow-hidden border border-emerald-300/40 dark:border-emerald-500/20 card-3d-shadow transition-all duration-500 hover:-translate-y-2 group" data-tilt data-tilt-max="8">
+                        <div class="relative overflow-hidden h-52 bg-slate-800">
+                            <video class="w-full h-full object-cover" loop playsinline preload="metadata" controls>
+                                <source src="exit/stop watch.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                            <div class="absolute inset-0 bg-emerald-900/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-3">
+                                <button type="button" class="project-preview-trigger relative z-10 w-10 h-10 rounded-full bg-white text-slate-900 flex items-center justify-center hover:bg-emerald-400 hover:text-white transition-colors" aria-label="View larger project preview" title="View Larger">
+                                    <i class="fa-solid fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-orange-500/10 text-orange-500 dark:text-orange-400">Web Application</span>
+                            <h4 class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-emerald-500 transition-colors">Stopwatch</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Accurate stopwatch application with start, pause, reset, and lap timing controls.
+                            </p>
+                            <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-200 dark:border-slate-800 text-[11px] font-mono">
+                                <span class="text-emerald-500">#HTML</span>
+                                <span class="text-emerald-500">#CSS</span>
+                                <span class="text-emerald-500">#JavaScript</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 6: CONTACT SECTION -->
+        <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 relative">
+            <div class="max-w-7xl mx-auto space-y-16">
+                
+                <!-- Section Header -->
+                <div class="text-center space-y-3">
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-emerald-500 dark:text-emerald-400">Get In Touch</h2>
+                    <h3 class="text-3xl sm:text-5xl font-extrabold text-slate-900 dark:text-white">Contact <span class="text-emerald-500">Me</span></h3>
+                    <div class="w-16 h-1 bg-gradient-to-r from-emerald-400 to-cyan-600 mx-auto rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                    
+                    <!-- Left Info Cards -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=ilyaswear%40gmail.com" target="_blank" rel="noopener noreferrer" aria-label="Compose an email to ilyaswear@gmail.com" class="glass-card p-6 rounded-3xl border border-emerald-300/40 dark:border-emerald-500/20 card-3d-shadow flex items-start gap-4 hover:border-emerald-400 transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center text-emerald-500 text-xl shrink-0">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-slate-500 dark:text-slate-400">Email Address</h4>
+                                <span class="text-base font-bold text-slate-800 dark:text-white break-all">ilyaswear@gmail.com</span>
+                            </div>
+                        </a>
+
+                        <a href="https://wa.me/923362473552" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp at +92 336 2473552" class="glass-card p-6 rounded-3xl border border-emerald-300/40 dark:border-emerald-500/20 card-3d-shadow flex items-start gap-4 hover:border-emerald-400 transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center text-emerald-500 text-xl shrink-0">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-slate-500 dark:text-slate-400">WhatsApp</h4>
+                                <span class="text-base font-bold text-slate-800 dark:text-white">+92 336 2473552</span>
+                            </div>
+                        </a>
+
+                        <div class="glass-card p-6 rounded-3xl border border-emerald-300/40 dark:border-emerald-500/20 card-3d-shadow flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center text-emerald-500 text-xl shrink-0">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-slate-500 dark:text-slate-400">Location</h4>
+                                <p class="text-base font-bold text-slate-800 dark:text-white">Karachi, Sindh, Pakistan</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Interactive Floating Form -->
+                    <div class="lg:col-span-7">
+                        <form id="contact-form"
+    class="glass-card p-8 sm:p-10 rounded-3xl border border-emerald-300/40 dark:border-emerald-500/20 card-3d-shadow space-y-8"
+    action="https://formspree.io/f/mgaypygn"
+    method="POST">
+
+    <h4 class="text-2xl font-bold text-slate-900 dark:text-white">
+        Send Me a Message
+    </h4>
+
+    <div id="form-alert" role="status" aria-live="polite"
+        class="hidden p-4 rounded-xl text-sm font-medium">
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+
+        <div class="relative">
+            <input type="text" id="name" name="name"
+                required placeholder=" "
+                class="floating-label-input w-full bg-transparent border-b-2 border-slate-300 dark:border-slate-700 py-2.5 px-0 text-slate-800 dark:text-white focus:outline-none focus:border-emerald-400 transition-colors peer">
+            <label for="name" class="floating-label">Your Name</label>
+        </div>
+
+        <div class="relative">
+            <input type="email" id="email" name="email"
+                required placeholder=" "
+                class="floating-label-input w-full bg-transparent border-b-2 border-slate-300 dark:border-slate-700 py-2.5 px-0 text-slate-800 dark:text-white focus:outline-none focus:border-emerald-400 transition-colors peer">
+            <label for="email" class="floating-label">Your Email</label>
+        </div>
+
+    </div>
+
+    <div class="relative">
+        <input type="text" id="subject" name="subject"
+            required placeholder=" "
+            class="floating-label-input w-full bg-transparent border-b-2 border-slate-300 dark:border-slate-700 py-2.5 px-0 text-slate-800 dark:text-white focus:outline-none focus:border-emerald-400 transition-colors peer">
+        <label for="subject" class="floating-label">Subject</label>
+    </div>
+
+    <div class="relative">
+        <textarea id="message" name="message" rows="4"
+            required placeholder=" "
+            class="floating-label-input w-full bg-transparent border-b-2 border-slate-300 dark:border-slate-700 py-2.5 px-0 text-slate-800 dark:text-white focus:outline-none focus:border-emerald-400 transition-colors peer resize-none"></textarea>
+        <label for="message" class="floating-label">Your Message</label>
+    </div>
+
+    <button type="submit" id="submit-btn"
+        class="w-full py-4 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 text-white font-bold text-base shadow-lg transition-all">
+        <span>Send Message</span>
+        <i class="fa-solid fa-paper-plane"></i>
+    </button>
+
+</form>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <div id="project-preview-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-label="Project preview">
+        <div class="glass-card w-full max-w-6xl max-h-[90vh] overflow-y-auto rounded-3xl border border-emerald-400/30 p-5 sm:p-8 relative">
+            <button id="close-project-preview" type="button" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-xl bg-slate-900/80 text-white hover:bg-emerald-500 transition-colors" aria-label="Close project preview">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="project-preview-controls" class="hidden absolute top-4 right-16 z-20 items-center gap-1 rounded-xl bg-slate-900/80 p-1 text-white">
+                <button id="zoom-out-preview" type="button" class="w-9 h-9 rounded-lg hover:bg-emerald-500 transition-colors" aria-label="Zoom out" title="Zoom Out">
+                    <i class="fa-solid fa-magnifying-glass-minus"></i>
+                </button>
+                <button id="reset-preview" type="button" class="h-9 px-2 rounded-lg text-xs font-bold hover:bg-emerald-500 transition-colors" aria-label="Reset zoom" title="Reset Zoom">100%</button>
+                <button id="zoom-in-preview" type="button" class="w-9 h-9 rounded-lg hover:bg-emerald-500 transition-colors" aria-label="Zoom in" title="Zoom In">
+                    <i class="fa-solid fa-magnifying-glass-plus"></i>
+                </button>
+                <button id="fullscreen-preview" type="button" class="w-9 h-9 rounded-lg hover:bg-emerald-500 transition-colors" aria-label="Open fullscreen preview" title="Fullscreen">
+                    <i class="fa-solid fa-expand"></i>
+                </button>
+            </div>
+            <div id="project-preview-content" class="space-y-6"></div>
+        </div>
+    </div>
+
+    <button id="back-to-top" type="button" aria-label="Back to top" title="Back to top" class="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-2xl bg-gradient-to-r from-emerald-500 to-emerald-600 text-white shadow-lg shadow-emerald-500/30 hover:scale-110 active:scale-95 transition-all duration-300 opacity-0 pointer-events-none translate-y-3">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- Footer -->
+    <footer class="py-8 px-4 glass-card border-t border-emerald-300/40 dark:border-emerald-500/20 relative z-10 mt-12">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                &copy; <span id="year"></span> <span class="font-bold text-emerald-500">Muhammad Ilyas</span>. All rights reserved.
+            </p>
+            <div class="mr-0 flex items-center space-x-4 text-xs text-slate-500 dark:text-slate-400 sm:mr-20">
+                <span>Web Designer</span>
+                <span>•</span>
+                <span>Web Developer</span>
+                <span>•</span>
+                <span>Full Stack Developer</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Set Year dynamically
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // -------------------------------------------------------------
+        // Theme Switcher (Light to Dark & vice-versa)
+        // -------------------------------------------------------------
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const darkIcon = document.getElementById('theme-toggle-dark-icon');
+        const lightIcon = document.getElementById('theme-toggle-light-icon');
+
+        function updateThemeUI(isDark) {
+            if (isDark) {
+                document.documentElement.classList.add('dark');
+                lightIcon.classList.remove('hidden');
+                darkIcon.classList.add('hidden');
+            } else {
+                document.documentElement.classList.remove('dark');
+                darkIcon.classList.remove('hidden');
+                lightIcon.classList.add('hidden');
+            }
+        }
+
+        // Check user setting or system preference
+        const isDarkMode = localStorage.getItem('color-theme') === 'dark' || 
+            (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        
+        updateThemeUI(isDarkMode);
+
+        themeToggleBtn.addEventListener('click', function() {
+            const currentIsDark = document.documentElement.classList.contains('dark');
+            const newTheme = !currentIsDark;
+            localStorage.setItem('color-theme', newTheme ? 'dark' : 'light');
+            updateThemeUI(newTheme);
+        });
+
+        // -------------------------------------------------------------
+        // Mobile Menu Toggle
+        // -------------------------------------------------------------
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isOpening = mobileMenu.classList.contains('hidden');
+            mobileMenu.classList.toggle('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', String(isOpening));
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        // Show the back-to-top button after scrolling and return smoothly to the top
+        const backToTopButton = document.getElementById('back-to-top');
+
+        window.addEventListener('scroll', () => {
+            const isVisible = window.scrollY > 400;
+            backToTopButton.classList.toggle('opacity-0', !isVisible);
+            backToTopButton.classList.toggle('pointer-events-none', !isVisible);
+            backToTopButton.classList.toggle('translate-y-3', !isVisible);
+        });
+
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // -------------------------------------------------------------
+        // Smooth Active Nav Link Highlights on Scroll
+        // -------------------------------------------------------------
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 120;
+                if (pageYOffset >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('text-emerald-600', 'dark:text-emerald-400', 'font-semibold', 'bg-emerald-500/10');
+                link.classList.add('text-slate-600', 'dark:text-slate-300');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('text-emerald-600', 'dark:text-emerald-400', 'font-semibold', 'bg-emerald-500/10');
+                    link.classList.remove('text-slate-600', 'dark:text-slate-300');
+                }
+            });
+        });
+
+        // -------------------------------------------------------------
+        // Typing Dynamic Effect for Hero Banner
+        // -------------------------------------------------------------
+        const typedTextSpan = document.getElementById('typed-text');
+        const textArray = ["Web Designer", "Web Developer", "Full Stack Developer"];
+        let textArrayIndex = 0;
+        let charIndex = 0;
+        typedTextSpan.textContent = "";
+
+        function type() {
+            if (charIndex < textArray[textArrayIndex].length) {
+                typedTextSpan.textContent += textArray[textArrayIndex].charAt(charIndex);
+                charIndex++;
+                setTimeout(type, 100);
+            } else {
+                setTimeout(erase, 2000);
+            }
+        }
+
+        function erase() {
+            if (charIndex > 0) {
+                typedTextSpan.textContent = textArray[textArrayIndex].substring(0, charIndex - 1);
+                charIndex--;
+                setTimeout(erase, 50);
+            } else {
+                textArrayIndex++;
+                if (textArrayIndex >= textArray.length) textArrayIndex = 0;
+                setTimeout(type, 500);
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            if (textArray.length) setTimeout(type, 800);
+        });
+
+        // -------------------------------------------------------------
+        // Filter Tabs for Projects Section
+        // -------------------------------------------------------------
+        const filterButtons = document.querySelectorAll('.project-tab');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                filterButtons.forEach(btn => {
+                    btn.classList.remove('active', 'bg-emerald-500', 'text-white', 'shadow-md', 'shadow-emerald-500/30');
+                    btn.classList.add('text-slate-600', 'dark:text-slate-300');
+                });
+
+                button.classList.add('active', 'bg-emerald-500', 'text-white', 'shadow-md', 'shadow-emerald-500/30');
+                button.classList.remove('text-slate-600', 'dark:text-slate-300');
+
+                const filterValue = button.getAttribute('data-filter');
+
+                projectCards.forEach(card => {
+                    if (filterValue === 'all' || card.classList.contains(filterValue)) {
+                        card.style.display = 'block';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'scale(1)';
+                        }, 50);
+                    } else {
+                        card.style.opacity = '0';
+                        card.style.transform = 'scale(0.95)';
+                        setTimeout(() => {
+                            card.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+
+        // Open a larger preview of the selected project
+        const projectPreviewModal = document.getElementById('project-preview-modal');
+        const projectPreviewContent = document.getElementById('project-preview-content');
+        const closeProjectPreviewButton = document.getElementById('close-project-preview');
+        const projectPreviewControls = document.getElementById('project-preview-controls');
+        const zoomOutPreviewButton = document.getElementById('zoom-out-preview');
+        const resetPreviewButton = document.getElementById('reset-preview');
+        const zoomInPreviewButton = document.getElementById('zoom-in-preview');
+        const fullscreenPreviewButton = document.getElementById('fullscreen-preview');
+        let previewZoom = 1;
+        let previewOffsetX = 0;
+        let previewOffsetY = 0;
+        let previewArtwork = null;
+        let previewDrag = null;
+        let previewIndex = 0;
+        const previewProjectCards = Array.from(document.querySelectorAll('.project-card'));
+
+        function applyPreviewTransform() {
+            if (!previewArtwork) return;
+            previewArtwork.style.transform = `translate(${previewOffsetX}px, ${previewOffsetY}px) scale(${previewZoom})`;
+            previewArtwork.style.transformOrigin = 'center center';
+            resetPreviewButton.textContent = `${Math.round(previewZoom * 100)}%`;
+        }
+
+        function resetPreviewZoom() {
+            previewZoom = 1;
+            previewOffsetX = 0;
+            previewOffsetY = 0;
+            applyPreviewTransform();
+        }
+
+        function setPreviewZoom(nextZoom) {
+            previewZoom = Math.min(4, Math.max(1, nextZoom));
+            if (previewZoom === 1) {
+                previewOffsetX = 0;
+                previewOffsetY = 0;
+            }
+            applyPreviewTransform();
+        }
+
+        function closeProjectPreview() {
+            projectPreviewContent.querySelectorAll('video').forEach(video => video.pause());
+            projectPreviewModal.classList.add('hidden');
+            projectPreviewModal.classList.remove('flex');
+            projectPreviewContent.replaceChildren();
+            projectPreviewControls.classList.add('hidden');
+            projectPreviewControls.classList.remove('flex');
+            resetPreviewZoom();
+            previewArtwork = null;
+        }
+
+        function openProjectPreview(index) {
+            previewIndex = (index + previewProjectCards.length) % previewProjectCards.length;
+            const projectCard = previewProjectCards[previewIndex];
+            const projectArtwork = projectCard.querySelector('.relative.overflow-hidden > :first-child');
+            const projectTitle = projectCard.querySelector('h4');
+            const projectDescription = projectCard.querySelector('p');
+
+            projectPreviewContent.querySelectorAll('video').forEach(video => video.pause());
+            resetPreviewZoom();
+            previewArtwork = null;
+
+            const layout = document.createElement('div');
+            layout.className = 'grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_220px] gap-5';
+
+            const viewerColumn = document.createElement('div');
+            viewerColumn.className = 'relative min-w-0';
+
+            const artworkFrame = document.createElement('div');
+            artworkFrame.className = 'w-full max-h-[72vh] aspect-video rounded-2xl overflow-auto bg-slate-900';
+            const artworkClone = projectArtwork.cloneNode(true);
+            artworkFrame.appendChild(artworkClone);
+
+            if (artworkClone.tagName === 'VIDEO') {
+                artworkClone.controls = true;
+                artworkClone.muted = true;
+                artworkClone.playsInline = true;
+                artworkClone.classList.add('w-full', 'h-full', 'object-contain');
+                artworkClone.load();
+                projectPreviewControls.classList.add('hidden');
+                projectPreviewControls.classList.remove('flex');
+            }
+
+            if (artworkClone.tagName === 'IMG') {
+                artworkClone.classList.remove('object-cover', 'object-top');
+                artworkClone.classList.add('w-full', 'h-auto', 'object-contain');
+                artworkClone.style.transition = 'transform 120ms ease';
+                artworkClone.style.cursor = 'zoom-in';
+                artworkFrame.style.touchAction = 'pan-x pan-y';
+                previewArtwork = artworkClone;
+                resetPreviewZoom();
+                projectPreviewControls.classList.remove('hidden');
+                projectPreviewControls.classList.add('flex');
+
+                artworkClone.addEventListener('wheel', event => {
+                    event.preventDefault();
+                    setPreviewZoom(previewZoom + (event.deltaY < 0 ? 0.15 : -0.15));
+                }, { passive: false });
+
+                artworkClone.addEventListener('dblclick', () => {
+                    setPreviewZoom(previewZoom > 1 ? 1 : 2);
+                });
+
+                artworkClone.addEventListener('pointerdown', event => {
+                    if (previewZoom <= 1) return;
+                    previewDrag = { x: event.clientX - previewOffsetX, y: event.clientY - previewOffsetY };
+                    artworkClone.setPointerCapture(event.pointerId);
+                    artworkClone.style.cursor = 'grabbing';
+                });
+
+                artworkClone.addEventListener('pointermove', event => {
+                    if (!previewDrag) return;
+                    previewOffsetX = event.clientX - previewDrag.x;
+                    previewOffsetY = event.clientY - previewDrag.y;
+                    applyPreviewTransform();
+                });
+
+                artworkClone.addEventListener('pointerup', event => {
+                    previewDrag = null;
+                    artworkClone.style.cursor = 'zoom-in';
+                    if (artworkClone.hasPointerCapture(event.pointerId)) {
+                        artworkClone.releasePointerCapture(event.pointerId);
+                    }
+                });
+            }
+
+            const previousButton = document.createElement('button');
+            previousButton.type = 'button';
+            previousButton.className = 'absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-slate-950/75 text-white hover:bg-emerald-500 transition-colors z-10';
+            previousButton.setAttribute('aria-label', 'Previous project');
+            previousButton.innerHTML = '<i class="fa-solid fa-chevron-left"></i>';
+            previousButton.addEventListener('click', () => openProjectPreview(previewIndex - 1));
+
+            const nextButton = document.createElement('button');
+            nextButton.type = 'button';
+            nextButton.className = 'absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-slate-950/75 text-white hover:bg-emerald-500 transition-colors z-10';
+            nextButton.setAttribute('aria-label', 'Next project');
+            nextButton.innerHTML = '<i class="fa-solid fa-chevron-right"></i>';
+            nextButton.addEventListener('click', () => openProjectPreview(previewIndex + 1));
+
+            viewerColumn.append(artworkFrame, previousButton, nextButton);
+
+            const sideColumn = document.createElement('aside');
+            sideColumn.className = 'lg:border-l lg:border-slate-700/60 lg:pl-5';
+
+            const title = document.createElement('h3');
+            title.id = 'project-preview-title';
+            title.className = 'text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-2';
+            title.textContent = projectTitle.textContent;
+
+            const description = document.createElement('p');
+            description.className = 'text-sm leading-relaxed text-slate-600 dark:text-slate-300 mb-4';
+            description.textContent = projectDescription.textContent.trim();
+
+            const thumbnailHeading = document.createElement('p');
+            thumbnailHeading.className = 'text-xs font-bold uppercase tracking-widest text-emerald-500 mb-3';
+            thumbnailHeading.textContent = 'Project Carousel';
+
+            const thumbnailList = document.createElement('div');
+            thumbnailList.className = 'grid grid-cols-3 lg:grid-cols-1 gap-2 max-h-[42vh] overflow-y-auto pr-1';
+
+            previewProjectCards.forEach((card, cardIndex) => {
+                const artwork = card.querySelector('.relative.overflow-hidden > :first-child');
+                const cardTitle = card.querySelector('h4')?.textContent || `Project ${cardIndex + 1}`;
+                const thumbnailButton = document.createElement('button');
+                thumbnailButton.type = 'button';
+                thumbnailButton.className = `group w-full rounded-xl overflow-hidden border transition-all ${cardIndex === previewIndex ? 'border-emerald-400 ring-2 ring-emerald-400/30' : 'border-slate-700/60 hover:border-emerald-400/70'}`;
+                thumbnailButton.setAttribute('aria-label', `Open ${cardTitle}`);
+                thumbnailButton.title = cardTitle;
+
+                if (artwork.tagName === 'IMG') {
+                    const thumbnail = document.createElement('img');
+                    thumbnail.src = artwork.src;
+                    thumbnail.alt = cardTitle;
+                    thumbnail.className = 'w-full h-20 lg:h-24 object-cover object-top';
+                    thumbnail.loading = 'lazy';
+                    thumbnailButton.appendChild(thumbnail);
+                } else {
+                    const thumbnail = document.createElement('video');
+                    thumbnail.src = artwork.querySelector('source')?.src || '';
+                    thumbnail.muted = true;
+                    thumbnail.preload = 'metadata';
+                    thumbnail.className = 'w-full h-20 lg:h-24 object-cover';
+                    thumbnailButton.appendChild(thumbnail);
+                }
+
+                thumbnailButton.addEventListener('click', () => openProjectPreview(cardIndex));
+                thumbnailList.appendChild(thumbnailButton);
+            });
+
+            sideColumn.append(title, description, thumbnailHeading, thumbnailList);
+            layout.append(viewerColumn, sideColumn);
+            projectPreviewContent.replaceChildren(layout);
+            projectPreviewModal.classList.remove('hidden');
+            projectPreviewModal.classList.add('flex');
+            closeProjectPreviewButton.focus();
+        }
+
+        document.querySelectorAll('.project-preview-trigger').forEach(button => {
+            button.addEventListener('click', () => {
+                openProjectPreview(previewProjectCards.indexOf(button.closest('.project-card')));
+            });
+        });
+
+        closeProjectPreviewButton.addEventListener('click', closeProjectPreview);
+        zoomOutPreviewButton.addEventListener('click', () => setPreviewZoom(previewZoom - 0.25));
+        zoomInPreviewButton.addEventListener('click', () => setPreviewZoom(previewZoom + 0.25));
+        resetPreviewButton.addEventListener('click', resetPreviewZoom);
+        fullscreenPreviewButton.addEventListener('click', () => {
+            if (!document.fullscreenElement) {
+                projectPreviewModal.requestFullscreen?.();
+            } else {
+                document.exitFullscreen?.();
+            }
+        });
+        projectPreviewModal.addEventListener('click', event => {
+            if (event.target === projectPreviewModal) closeProjectPreview();
+        });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && !projectPreviewModal.classList.contains('hidden')) {
+                closeProjectPreview();
+            }
+            if (!projectPreviewModal.classList.contains('hidden') && event.key === 'ArrowLeft') {
+                openProjectPreview(previewIndex - 1);
+            }
+            if (!projectPreviewModal.classList.contains('hidden') && event.key === 'ArrowRight') {
+                openProjectPreview(previewIndex + 1);
+            }
+        });
+
+        // -------------------------------------------------------------
+        // Contact Form: opens the visitor's email app with a pre-filled email
+        // Direct website delivery requires a backend or email-service account.
+        // -------------------------------------------------------------
+       
+
+        // -------------------------------------------------------------
+        // Three.js Interactive Floating Particles Canvas Background
+        // -------------------------------------------------------------
+        function initParticleBackground() {
+            const canvas = document.getElementById('bg-canvas');
+            if (!canvas || !window.THREE) return;
+
+            let renderer;
+            try {
+                renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+            } catch (error) {
+                console.warn('3D background is unavailable in this browser:', error);
+                canvas.style.display = 'none';
+                return;
+            }
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+            // Create particles
+            const particlesGeometry = new THREE.BufferGeometry();
+            const count = 150;
+            const positions = new Float32Array(count * 3);
+
+            for (let i = 0; i < count * 3; i++) {
+                positions[i] = (Math.random() - 0.5) * 20;
+            }
+
+            particlesGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+            const particlesMaterial = new THREE.PointsMaterial({
+                size: 0.08,
+                color: 0x34d399,
+                transparent: true,
+                opacity: 0.7
+            });
+
+            const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+            scene.add(particlesMesh);
+
+            camera.position.z = 5;
+
+            // Mouse Move Interaction
+            let mouseX = 0;
+            let mouseY = 0;
+
+            document.addEventListener('mousemove', (event) => {
+                mouseX = (event.clientX / window.innerWidth - 0.5) * 0.5;
+                mouseY = (event.clientY / window.innerHeight - 0.5) * 0.5;
+            });
+
+            // Animation Loop
+            function animate() {
+                requestAnimationFrame(animate);
+
+                particlesMesh.rotation.y += 0.0015;
+                particlesMesh.rotation.x += 0.001;
+
+                particlesMesh.position.x += (mouseX - particlesMesh.position.x) * 0.05;
+                particlesMesh.position.y += (-mouseY - particlesMesh.position.y) * 0.05;
+
+                renderer.render(scene, camera);
+            }
+
+            animate();
+
+            // Handle Resize
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+            });
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initParticleBackground, { once: true });
+        } else {
+            initParticleBackground();
+        }
+    </script>
+</body>
+</html>
